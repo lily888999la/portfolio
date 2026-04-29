@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>洪羽忻 | PERSONAL PORTFOLIO</title>
+  <style>
+    :root {
+      --bg: #f6f8fc;
+      --card: rgba(255,255,255,0.88);
+      --text: #1f2430;
+      --muted: #616b7f;
+      --line: #e7ebf3;
+      --accent: #4f6fff;
+      --accent-soft: #eef2ff;
+      --shadow: 0 10px 30px rgba(31, 36, 48, 0.08);
+      --radius: 24px;
+      --max: 1080px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: linear-gradient(180deg, #f8faff 0%, #f5f7fb 100%);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      width: min(calc(100% - 32px), var(--max));
+      margin: 0 auto;
+    }
+
+    .nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+      background: rgba(246,248,252,0.75);
+      border-bottom: 1px solid rgba(231,235,243,0.8);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+    }
+
+    .brand {
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: #1c2438;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 14px;
+    }
+
+    .nav-links a {
+      color: #475066;
+    }
+
+    header {
+      padding: 54px 0 28px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.3fr 0.9fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .hero-main,
+    .hero-side,
+    .section-card,
+    .work-card,
+    .timeline-item,
+    .skill-card,
+    .contact-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-main {
+      padding: 40px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-main::after {
+      content: "";
+      position: absolute;
+      right: -80px;
+      top: -80px;
+      width: 240px;
+      height: 240px;
+      background: radial-gradient(circle, rgba(79,111,255,0.16) 0%, rgba(79,111,255,0) 70%);
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(34px, 5vw, 58px);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      color: #1d2437;
+    }
+
+    .subtitle {
+      margin: 0 0 18px;
+      font-size: 18px;
+      color: #3b4559;
+      max-width: 700px;
+    }
+
+    .intro {
+      margin: 0 0 26px;
+      color: var(--muted);
+      font-size: 16px;
+      max-width: 700px;
+    }
+
+    .cta-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 15px;
+      border: 1px solid transparent;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: white;
+      box-shadow: 0 12px 24px rgba(79,111,255,0.22);
+    }
+
+    .btn-secondary {
+      background: white;
+      color: #354055;
+      border-color: var(--line);
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 10px;
+    }
+
+    .meta-box {
+      padding: 16px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.7);
+      border: 1px solid var(--line);
+    }
+
+    .meta-box .label {
+      font-size: 13px;
+      color: #7a8498;
+      margin-bottom: 4px;
+    }
+
+    .meta-box .value {
+      font-size: 15px;
+      font-weight: 700;
+      color: #25304a;
+    }
+
+    .hero-side {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 12px;
+    }
+
+    .side-block h3 {
+      margin: 0 0 6px;
+      font-size: 18px;
+      color: #24304a;
+    }
+
+    .side-block p,
+    .side-block li {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    .tags {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: #f0f4ff;
+      color: #4562e6;
+      font-size: 13px;
+      font-weight: 700;
+      border: 1px solid #dfe6ff;
+    }
+
+    main section {
+      padding: 18px 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 28px;
+      letter-spacing: -0.02em;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .section-card {
+      padding: 28px;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 16px;
+    }
+
+    .timeline-item {
+      padding: 22px;
+    }
+
+    .timeline-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .timeline-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: #22304a;
+    }
+
+    .timeline-meta {
+      color: #7a8498;
+      font-size: 14px;
+    }
+
+    .timeline-role {
+      margin-bottom: 10px;
+      color: #47536a;
+      font-weight: 700;
+    }
+
+    .timeline-item ul {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--muted);
+    }
+
+    .timeline-item li + li {
+      margin-top: 6px;
+    }
+
+    .works {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .work-card {
+      padding: 24px;
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .work-card h3 {
+      margin: 0 0 10px;
+      font-size: 20px;
+      color: #22304a;
+    }
+
+    .work-card p {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .work-note {
+      color: #7d8699;
+      font-size: 14px;
+    }
+
+    .skills {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .skill-card {
+      padding: 22px;
+    }
+
+    .skill-card h3 {
+      margin: 0 0 10px;
+      font-size: 18px;
+      color: #22304a;
+    }
+
+    .skill-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .contact-card {
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .contact-main h2 {
+      margin: 0 0 10px;
+      font-size: 28px;
+    }
+
+    .contact-main p {
+      margin: 0 0 16px;
+      color: var(--muted);
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .contact-item {
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: #f8faff;
+      border: 1px solid var(--line);
+      font-size: 15px;
+      color: #40506e;
+    }
+
+    .contact-side {
+      padding: 18px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #4f6fff, #7e8fff);
+      color: white;
+    }
+
+    .contact-side h3 {
+      margin: 0 0 10px;
+      font-size: 20px;
+    }
+
+    .contact-side p {
+      margin: 0;
+      color: rgba(255,255,255,0.9);
+      font-size: 15px;
+    }
+
+    footer {
+      padding: 22px 0 44px;
+      color: #7a8498;
+      font-size: 14px;
+      text-align: center;
+    }
+
+    @media (max-width: 900px) {
+      .hero,
+      .contact-card,
+      .works,
+      .skills {
+        grid-template-columns: 1fr;
+      }
+
+      .meta-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .meta-grid {
+        grid-template-columns: 1fr;
+      }
+      header { padding-top: 28px; }
+      .hero-main,
+      .hero-side,
+      .section-card,
+      .work-card,
+      .timeline-item,
+      .skill-card,
+      .contact-card { padding: 20px; }
+      h1 { font-size: 38px; }
+      .section-head h2 { font-size: 24px; }
+      .nav-links { gap: 12px; font-size: 13px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="nav-wrap">
+    <div class="container">
+      <nav>
+        <div class="brand">洪羽忻 · PORTFOLIO</div>
+        <div class="nav-links">
+          <a href="#about">关于我</a>
+          <a href="#experience">实习经历</a>
+          <a href="#works">作品集</a>
+          <a href="#skills">技能</a>
+          <a href="#contact">联系我</a>
+        </div>
+      </nav>
+    </div>
+  </div>
+
+  <header>
+    <div class="container hero">
+      <div class="hero-main" id="about">
+        <div class="eyebrow">传播学背景 · 市场/品牌/内容方向</div>
+        <h1>洪羽忻</h1>
+        
+        
+        <div class="meta-grid">
+          <div class="meta-box">
+            <div class="label">教育背景</div>
+            <div class="value">复旦大学新闻学院 硕士在读</div>
+          </div>
+          <div class="meta-box">
+            <div class="label">查看作品集</div>
+            <div class="value"><a href="#works">点击查看</a></div>
+          </div>
+          <div class="meta-box">
+            <div class="label">联系我</div>
+            <div class="value"><a href="#contact">点击联系</a></div>
+          </div>
+          <div class="meta-box">
+            <div class="label">到岗情况</div>
+            <div class="value">立即到岗每周可实习5天</div>
+          </div>
+          <div class="meta-box">
+            <div class="label">预计毕业时间</div>
+            <div class="value">2027年6月</div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="hero-side">
+        <div class="side-block">
+          <h3>关键词</h3>
+          <div class="tags">
+            <span class="tag">品牌传播</span>
+            <span class="tag">内容策划</span>
+            <span class="tag">用户洞察</span>
+            <span class="tag">舆情分析</span>
+            <span class="tag">项目推进</span>
+            <span class="tag">新媒体内容</span>
+          </div>
+        </div>
+        <div class="side-block">
+          <h3>教育经历</h3>
+          <p><strong>复旦大学</strong> 新闻传播学 硕士<br>2024.08 — 2027.06</p>
+          <p style="margin-top:6px;"><strong>暨南大学</strong> 新闻传播学 学士<br>2019.09 — 2023.06</p>
+        </div>
+        <div class="side-block">
+          <h3>荣誉</h3>
+          <p>优秀干部奖学金</p>
+          <p>江迅新闻写作奖二等奖 / 三等奖</p>
+        </div>
+      </aside>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="experience">
+      <div class="section-head">
+        <h2>实习经历</h2>
+      </div>
+      <div class="timeline">
+        <article class="timeline-item">
+          <div class="timeline-top">
+            <div class="timeline-title">上海得物信息集团有限公司</div>
+            <div class="timeline-meta">2025.06 — 2025.08</div>
+          </div>
+          <div class="timeline-role">舆情公关实习生 · 舆情部</div>
+          <ul>
+            <li>负责抖音、小红书、微博等平台用户反馈的日常跟进与处理，累计处理 1 万+ 条相关信息，协助梳理高频问题及用户关注点。</li>
+            <li>将用户反馈按问题类型、产品线及传播风险等级进行分类整理，提升舆情检索与信息定位效率，并协助完善监测 SOP。</li>
+            <li>持续跟踪高潜风险事件，提炼关键节点与传播趋势，形成日/周度风险简报，为团队判断风险优先级及后续应对提供参考。</li>
+          </ul>
+        </article>
+
+        <article class="timeline-item">
+          <div class="timeline-top">
+            <div class="timeline-title">大裂谷智能科技有限公司（Sharpa）</div>
+            <div class="timeline-meta">2025.09 — 2025.10</div>
+          </div>
+          <div class="timeline-role">市场营销实习生 · 市场部</div>
+          <ul>
+            <li>参与 CES、IROS 等国际展会的前期筹备与现场支持，协助梳理活动时间线、物料分工及执行流程，推进供应商、工程师等多方协同。</li>
+            <li>负责大型线下活动的视频与图文内容采集，支持展会稿件、素材及传播内容整理，并参与行业社群运营与潜在客户触达。</li>
+            <li>协助梳理品牌视觉一致性工作，统筹展会物料与展示内容设计，并输出竞品展会传播分析材料。</li>
+          </ul>
+        </article>
+
+        <article class="timeline-item">
+          <div class="timeline-top">
+            <div class="timeline-title">沪上阿姨（上海）实业股份有限公司</div>
+            <div class="timeline-meta">2025.10 — 2025.12</div>
+          </div>
+          <div class="timeline-role">联名项目支持实习生 · 公共事务部</div>
+          <ul>
+            <li>参与《魔法少女小圆》《枭起青壤》等 IP 联名项目推进，前期梳理粉丝关注点、剧情争议与内容敏感项，协助输出联名传播预案。</li>
+            <li>协同品牌、策划、媒介等多部门对齐官宣节奏、内容排期与媒介投放安排，搭建联名传播日历，保障上线初期传播节奏稳定。</li>
+            <li>参与 KOL 投放内容审核及传播素材把关，进行多平台舆情监测与 SEO 维护，在舆情波动时补充内容支持与情绪对冲。</li>
+          </ul>
+        </article>
+
+        <article class="timeline-item">
+          <div class="timeline-top">
+            <div class="timeline-title">宝洁（P&amp;G）高校互培项目</div>
+            <div class="timeline-meta">2025.12 — 2026.04</div>
+          </div>
+          <div class="timeline-role">品牌增长部 · 项目经历</div>
+          <ul>
+            <li>参与潘婷“三分钟护发素”校园营销方案策划，围绕产品卖点、目标受众与校园生活场景梳理创意方向。</li>
+            <li>设计并发放目标人群问卷，围绕冲洗型护发产品的使用认知、行为习惯与时间感知开展初步调研，并结合数据分析提炼传播 insight。</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="works">
+      <div class="section-head">
+        <h2>作品集 / PROJECTS</h2>
+      </div>
+      <div class="works">
+        <article class="work-card">
+          <div>
+            <h3>文字作品</h3>
+            <p>聚焦社会议题与人物处境的非虚构写作，选题涵盖产业劳动、婚恋空间与个体观察，强调现场感、叙事推进与人物细节。</p>
+          </div>
+          <div class="work-note">
+            <div><strong>《每两件情趣内衣，都有一件经苏北大妈之手》</strong>：从一件情趣内衣的生产链切入，写苏北女性劳动者如何被卷入隐秘而庞大的产业系统。<br><a href="https://mp.weixin.qq.com/s/gkhugyXEppU-3pCNv0Dz8A?scene=1&click_id=2" target="_blank">查看作品</a></div>
+            <br>
+            <div><strong>《相亲直播间：中老年人的二婚爱情空间站》</strong>：关注相亲直播间里的中老年用户，呈现他们如何在网络空间里重新寻找亲密关系与陪伴。<br><a href="https://mp.weixin.qq.com/s/lmJq6cJL7rMfN5Z5HgdEWg" target="_blank">查看作品</a></div>
+            <br>
+            <div><strong>《旁观者》</strong>：从观察者视角进入具体生活现场，通过细节铺陈和情绪留白呈现人物状态。<br><a href="https://mp.weixin.qq.com/s/0OG1JN_n8XHg0iYo3NSYQQ" target="_blank">查看作品</a></div>
+          </div>
+        </article>
+
+        <article class="work-card">
+          <div>
+            <h3>AI 视频作品</h3>
+            <p>以 AI 工具辅助完成视频创意与画面表达，重点展示内容概念转化、视觉氛围控制与生成式工具的实际应用能力。</p>
+          </div>
+          <div class="work-note">
+            <div><strong>AMANI</strong>：以品牌感和氛围表达为核心的 AI 视频作品，尝试将概念、画面与节奏统一到同一视觉语言中。<br><a href="#">链接待补充</a></div>
+          </div>
+        </article>
+
+        
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="section-head">
+        <h2>技能</h2>
+        <p>内容表达、数据整理与工具使用能力</p>
+      </div>
+      <div class="skills">
+        <article class="skill-card">
+          <h3>内容写作与传播</h3>
+          <p>独立完成深度报道选题、人物访谈与写作；具备新闻采写、内容策划、传播表达与项目叙事能力。</p>
+        </article>
+        <article class="skill-card">
+          <h3>数据与分析</h3>
+          <p>熟练掌握 Excel 数据透视表、PPT 制作、Word 编辑；具备 SPSS 基础分析能力。</p>
+        </article>
+        <article class="skill-card">
+          <h3>新媒体与设计工具</h3>
+          <p>熟练使用剪映、PR 进行视频剪辑，Canva / PS 完成图文设计，具备公众号运营经验。</p>
+        </article>
+        <article class="skill-card">
+          <h3>AI 工具应用</h3>
+          <p>熟练运用 AI 工具（如可灵、即梦等）进行视频与图文生成，提升内容生产效率。</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="contact-card">
+        <div class="contact-main">
+          <h2>联系我</h2>
+          <p>欢迎联系我获取完整简历、作品集或进一步交流品牌传播、市场营销与内容策划相关机会。</p>
+          <div class="contact-list">
+            <div class="contact-item"><strong>邮箱：</strong>24210130164@m.fudan.edu.cn</div>
+            <div class="contact-item"><strong>电话：</strong>15625164736</div>
+            <div class="contact-item"><strong>状态：</strong>立即到岗 · 一周实习 5 天 · 可连续实习 4–6 个月</div>
+          </div>
+        </div>
+        <div class="contact-side">
+          <h3>下一步</h3>
+          <p>你现在可以继续补充作品链接，或者之后再新增新的文字作品与视频项目。等内容整理完，再把这个 INDEX.HTML 上传到 GITHUB PAGES，就能变成一个可分享的网址。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 洪羽忻 · Portfolio Page
+  </footer>
+</body>
+</html>
